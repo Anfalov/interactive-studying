@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кодовый квест: условные операторы</title>
+<style>
+:root{--ink:#24314b;--muted:#65718a;--paper:#fffdf8;--blue:#5268d8;--violet:#8065d8;--mint:#dff5e9;--yellow:#ffe49c;--pink:#ffe2e4;--line:#e8e9ef;--shadow:0 14px 40px #30385c14}*{box-sizing:border-box}body{margin:0;background:#f4f5fb;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;color:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24px}.hero{background:linear-gradient(120deg,#e8eaff,#f6e8ff 55%,#fff3cc);border-radius:30px;padding:34px 40px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:18px;box-shadow:var(--shadow);overflow:hidden;position:relative}.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6858c8}.hero h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.02;margin:12px 0 16px;letter-spacing:-.04em}.hero p{max-width:620px;color:#4c5873;font-size:1.1rem;margin:0}.hero-art{width:100%;max-width:310px;justify-self:center}.pill{display:inline-flex;gap:7px;align-items:center;padding:7px 12px;border-radius:99px;background:#fff9;color:#5447af;font-weight:700;font-size:.84rem}.grid{display:grid;grid-template-columns:280px 1fr;gap:24px;margin-top:24px;align-items:start}.card{background:var(--paper);border:1px solid #eeedf1;border-radius:22px;padding:24px;box-shadow:var(--shadow)}.theory{position:sticky;top:16px}.theory h2,.practice h2{margin:0 0 12px;font-size:1.35rem}.theory h3{font-size:1rem;margin:18px 0 6px}.theory p{margin:6px 0;color:#515d75}.code-inline,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f0effa;padding:2px 6px;border-radius:6px;color:#5346a5}.codebox{background:#202943;color:#eef0ff;padding:12px 14px;border-radius:12px;font: .9rem/1.55 ui-monospace,monospace;white-space:pre-wrap}.codebox b{color:#b8a8ff}.callout{padding:12px 14px;border-radius:13px;background:#fff3d5;font-size:.92rem;margin-top:14px}.practice{min-width:0}.taskhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.level{font-size:.8rem;color:#6858c8;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.progress{height:8px;border-radius:9px;background:#ececf4;margin:14px 0 20px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7762d8,#4c83db);transition:width .25s}.nav-caption{font-size:.82rem;font-weight:800;color:#69738a;text-transform:uppercase;letter-spacing:.06em;margin:-7px 0 7px}.taskgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:18px}.taskjump{border:1px solid #ddddec;background:#fff;border-radius:9px;min-height:34px;font-size:.8rem;font-weight:800;color:#59647d}.taskjump:hover{border-color:#8275dc;background:#f4f2ff}.taskjump.current{background:#5b61d5;color:#fff;border-color:#5b61d5}.taskjump.done:not(.current){background:#e5f5ec;border-color:#b9e4c9;color:#286144}.task-title{font-size:1.5rem;line-height:1.2;margin:4px 0 10px}.task-prompt{background:#f4f5fb;padding:16px;border-radius:14px;margin:12px 0 18px}.task-prompt p{margin:0}.starter-label,.label{font-weight:800;font-size:.83rem;color:#6a7489;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}.starter{background:#232d45;color:#fff;padding:14px 16px;border-radius:14px;font: .91rem/1.6 ui-monospace,monospace;white-space:pre-wrap}.starter .dim{color:#9ca9c5}.slotlist{display:flex;flex-direction:column;gap:9px}.codeline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 2px}.codeline.indent{padding-left:26px}.slot{min-width:52px;min-height:42px;border:2px dashed #cdd0df;background:#fff;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;gap:5px;transition:.15s}.slot.hover{border-color:var(--blue);background:#f0f2ff}.slot.filled{border-style:solid;border-color:#d6d9ec;background:#f9f9ff}.slotnum{font-size:.67rem;color:#8189a0;background:#f0eff8;border-radius:5px;padding:1px 4px}.slot .placeholder{color:#929bb0;font-weight:800}.slot .text{font: .86rem/1.4 ui-monospace,monospace;overflow-wrap:anywhere;color:#393b83;font-weight:700}.slot .remove{margin-left:auto;border:0;background:transparent;color:#8891a5;font-size:1.2rem}.slot .placeholder{color:#929bb0}.bank{display:flex;flex-wrap:wrap;gap:9px;min-height:55px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fbfbfe}.piece{user-select:none;cursor:pointer;background:white;border:1px solid #dcddec;border-radius:10px;padding:8px 11px;font: .91rem/1.2 ui-monospace,monospace;box-shadow:0 3px 8px #323d5b0c;min-width:42px;max-width:100%;overflow-wrap:anywhere}.piece:hover{border-color:#8b81df;transform:translateY(-1px)}.piece.used{opacity:.36;cursor:not-allowed}.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:800;background:#ececf4}.btn.primary{background:#5b61d5;color:#fff}.btn:disabled{opacity:.45;cursor:default}.feedback{display:none;margin-top:15px;padding:14px 16px;border-radius:14px}.feedback.show{display:block}.feedback.ok{background:#e4f6eb;color:#225b39}.feedback.no{background:#fff0e7;color:#864d2a}.feedback.hint{background:#f0edff;color:#514494}.footnote{font-size:.84rem;color:var(--muted);margin-top:14px}.mobilebar{display:none}.tasknav{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem}.completion{text-align:center;padding:35px 16px}.completion h2{font-size:2rem}.completion .badge{font-size:3rem}.kbd{border:1px solid #d7d8e3;background:white;border-radius:6px;padding:1px 6px;font-size:.82rem}@media(max-width:850px){.grid{grid-template-columns:1fr}.theory{position:static}.hero{padding:26px;grid-template-columns:1fr .5fr}.theory{order:2}}@media(max-width:560px){.taskgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.wrap{padding:12px}.hero{grid-template-columns:1fr;padding:24px;border-radius:22px}.hero-art{position:absolute;right:-34px;top:-5px;width:130px;opacity:.65}.hero-copy{position:relative;z-index:1}.hero h1{font-size:2.4rem;max-width:330px}.hero p{font-size:1rem;max-width:300px}.card{padding:18px;border-radius:18px}.grid{gap:14px}.piece{font-size:.78rem}.task-title{font-size:1.3rem}.controls .btn{flex:1}.mobilebar{display:block}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero"><div class="hero-copy"><span class="pill">🐍 Python · интерактивная практика</span><h1>Кодовый<br>квест</h1><p>Научись выбирать, что должна делать программа. Разбирай условия, собирай код и проверь себя на задачах.</p></div>
+<svg class="hero-art" viewBox="0 0 300 250" role="img" aria-label="Весёлый робот и карточки с кодом"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#8f7bea"/><stop offset="1" stop-color="#5879e2"/></linearGradient></defs><circle cx="152" cy="130" r="106" fill="#ffffff70"/><rect x="38" y="52" width="117" height="78" rx="14" fill="#fff" transform="rotate(-9 38 52)"/><text x="56" y="86" font-size="15" font-family="monospace" fill="#6457bd">if x &gt; 10:</text><text x="68" y="108" font-size="13" font-family="monospace" fill="#7985a5">print("YES")</text><rect x="166" y="38" width="88" height="58" rx="12" fill="#ffe39b" transform="rotate(8 166 38)"/><text x="185" y="73" font-size="18" font-weight="800" fill="#795f21">AND</text><rect x="93" y="119" width="126" height="94" rx="24" fill="url(#g)"/><rect x="109" y="136" width="94" height="55" rx="15" fill="#eaf0ff"/><circle cx="135" cy="160" r="6" fill="#574cb4"/><circle cx="177" cy="160" r="6" fill="#574cb4"/><path d="M137 177q20 16 39 0" fill="none" stroke="#574cb4" stroke-width="4" stroke-linecap="round"/><path d="M154 119V99" stroke="#5268d8" stroke-width="7" stroke-linecap="round"/><circle cx="154" cy="94" r="9" fill="#ffe39b"/><rect x="65" y="197" width="63" height="19" rx="9" fill="#f3a7bd"/><rect x="181" y="197" width="63" height="19" rx="9" fill="#f3a7bd"/><path d="M225 142q30-19 33 5t-26 13" fill="none" stroke="#f3a7bd" stroke-width="8" stroke-linecap="round"/><text x="237" y="151" font-size="11" font-weight="800" fill="#fff">IF!</text></svg></header>
+<div class="grid"><aside class="card theory"><h2>Коротко о главном</h2><p>Условный оператор помогает программе выбрать действие в зависимости от условия.</p><div class="codebox"><b>if</b> условие:
+    действие</div><h3>Неполный if</h3><p>Есть только ветка <code>if</code>. Если условие ложно, команда внутри неё пропускается.</p><div class="codebox"><b>if</b> temperature &gt; 25:
+    print("Жарко")</div><h3>Полный if–else</h3><p>Ветка <code>else</code> срабатывает, когда условие ложно.</p><div class="codebox"><b>if</b> age &gt;= 18:
+    print("Можно")
+<b>else</b>:
+    print("Нельзя")</div><h3>Несколько вариантов</h3><p><code>elif</code> проверяет следующее условие, если предыдущие не подошли. Ветка <code>else</code> в конце необязательна.</p><div class="codebox"><b>if</b> score &gt;= 85:
+    grade = 5
+<b>elif</b> score &gt;= 70:
+    grade = 4
+<b>else</b>:
+    grade = 3</div><h3>Простые и составные условия</h3><p>Простое условие проверяет одно сравнение, например <code>price &gt; 3000</code>.</p><p>Составное условие соединяет несколько проверок:</p><p><code>and</code> — должны выполниться обе;<br><code>or</code> — достаточно выполнить хотя бы одну.</p><div class="codebox"><b>if</b> 15 &lt;= temp &lt;= 25 <b>and</b> wind &lt;= 5:
+    print("Комфортно")
+
+<b>if</b> age &gt;= 16 <b>or</b> height &gt;= 180:
+    print("Можно")</div><p>В Python можно записывать двойное неравенство: <code>10 &lt;= x &lt;= 20</code>. Для проверки чётности подойдёт <code>x % 2 == 0</code>.</p><div class="callout">💡 Отступы важны: строки внутри <code>if</code>, <code>elif</code> и <code>else</code> сдвигаются на 4 пробела.</div></aside>
+<section class="card practice" id="practice"><div class="tasknav"><span id="taskCount">Задача 1 из 9</span><span id="stars">☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆</span></div><div class="progress"><i id="progressBar"></i></div><div class="nav-caption">Перейти к задаче</div><nav class="taskgrid" id="taskNavigator" aria-label="Выбор задачи"></nav><div class="taskhead"><div><div class="level" id="level"></div><h2 class="task-title" id="title"></h2></div><div style="font-size:1.8rem" id="emoji" aria-hidden="true">🧩</div></div><div class="task-prompt"><p id="prompt"></p></div><div class="starter-label">Начало программы</div><div class="starter" id="starter"></div><div class="label">Нажимай на фрагменты — они подставятся по порядку</div><div class="slotlist" id="slots"></div><div class="label">Банк фрагментов · здесь есть лишние строки</div><div class="bank" id="bank" aria-label="Фрагменты кода"></div><div class="controls"><button class="btn primary" id="check">Проверить код</button><button class="btn" id="hint">Подсказка</button><button class="btn" id="reset">Начать заново</button><button class="btn primary" id="next" style="display:none">Следующая задача →</button></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><p class="footnote">Можно перетаскивать фрагменты мышью или нажать на фрагмент, а затем на нужное место. Каждый фрагмент — отдельный токен: имя, число, знак, скобка или команда. На телефоне удобнее нажимать.</p></section></div>
+</main>
+<script>
+function L(indent,...tokens){return {indent,tokens}}
+function T(level,emoji,title,prompt,starter,code,extra,hint,explain,test){return {level,emoji,title,prompt,starter,code,extra,hint,explain,test}}
+const tasks=[
+T('1 · знакомство с if','🏷️','Скидка в магазине','Если стоимость покупки больше 3000 рублей, магазин делает скидку 10%. Иначе цена не меняется. Выведи итоговую стоимость.','price = int(input())',[L(0,'if','price','>','3000',':'),L(1,'price','=','price','*','0.9'),L(0,'print','(','price',')')],['<','>=','2500','3500','-','+','*','0.1','delivery','else','input','4000','/','total','100'], 'Проверь только случай, когда цена строго больше 3000. Во второй строке нужно уменьшить цену на 10%.','Это неполный if: если условие ложно, значение price останется прежним.','4000 → 3600.0; 3000 → 3000.'),
+T('1 · if–else','🎂','Возрастной пропуск','Введён возраст. Если человеку 18 лет или больше, выведи YES, иначе — NO.','age = int(input())',[L(0,'if','age','>=','18',':'),L(1,'print','(','"YES"',')'),L(0,'else',':'),L(1,'print','(','"NO"',')')],['>','<','=','16','21','and','or','age','height','"GO"','print','(','0',')','not'], 'Нужны две ветки: условие и запасной вариант. Сравнение «не меньше» записывается >=.','Ветка else выполняется, если age >= 18 — ложь.','18 → YES; 17 → NO.'),
+T('1 · проверка числа','🔢','Чётное или нечётное?','Введено целое число. Выведи EVEN, если число делится на 2 без остатка, иначе — ODD.','x = int(input())',[L(0,'if','x','%','2','==','0',':'),L(1,'print','(','"EVEN"',')'),L(0,'else',':'),L(1,'print','(','"ODD"',')')],['/','!=','1','3','4','+','-','x','%','print','(','"YES"',')','else'], 'Оператор % даёт остаток. Чтобы проверить делимость на 2, сравни остаток с нулём.','Условие x % 2 == 0 истинно для чётных чисел.','8 → EVEN; 7 → ODD.'),
+T('1 · простое вычисление','🚚','Доставка до 1500','Если заказ меньше 1500 рублей, доставка стоит 300 рублей. Иначе — 150 рублей. Выведи сумму заказа вместе с доставкой.','order = int(input())',[L(0,'if','order','<','1500',':'),L(1,'delivery','=','300'),L(0,'else',':'),L(1,'delivery','=','150'),L(0,'print','(','order','+','delivery',')')],['>','<=','1000','2000','0','-','*','/','order','price','delivery','print','(','300',')','elif'], 'Сначала выбери стоимость доставки в if–else, затем сложи её со стоимостью заказа.','Обрати внимание: в итог нужно прибавить доставку.','1200 → 1500; 1500 → 1650.'),
+T('1 · границы диапазона','🎟️','Подходит ли возраст?','Для детского билета возраст должен быть от 6 до 12 лет включительно. Выведи YES или NO.','age = int(input())',[L(0,'if','6','<=','age','<=','12',':'),L(1,'print','(','"YES"',')'),L(0,'else',':'),L(1,'print','(','"NO"',')')],['<','>','>=','13','5','and','or','height','age','print','(','"OK"',')','not'], 'Двойное неравенство проверяет нижнюю и верхнюю границу сразу. Обе границы включены.','Запись 6 <= age <= 12 означает, что возраст не меньше 6 и не больше 12.','6 и 12 → YES; 13 → NO.'),
+T('2 · три ветки','📦','Три тарифа доставки','Доставка стоит 300 рублей при заказе меньше 1500; 150 рублей при заказе от 1500 до 3999; бесплатно при заказе от 4000. Выведи общую сумму.','order = int(input())',[L(0,'if','order','<','1500',':'),L(1,'delivery','=','300'),L(0,'elif','1500','<=','order','<','4000',':'),L(1,'delivery','=','150'),L(0,'else',':'),L(1,'delivery','=','0'),L(0,'print','(','order','+','delivery',')')],['>','>=','2000','500','100','-','*','/','cost','delivery','print','(','order',')','elif'], 'Для трёх вариантов используй if, затем elif и else. Условия 1500 <= order < 4000 включают 1500, но не включают 4000.','Проверь порядок диапазонов и бесплатную доставку при 4000 и выше.','1499 → 1799; 1500 → 1650; 4000 → 4000.'),
+T('2 · условие и вычисление','📶','Интернет-тариф','Абонентская плата 500 рублей включает 10 ГБ. Каждый гигабайт сверх 10 стоит 70 рублей. Найди стоимость за месяц.','gb = int(input())',[L(0,'cost','=','500'),L(0,'if','gb','>','10',':'),L(1,'cost','=','cost','+','(','gb','-','10',')','*','70'),L(0,'print','(','cost',')')],['>=','<','100','5','20','+','-','*','/','price','cost','print','(','gb',')','else'], 'Задай начальную цену 500. Если трафика больше 10 ГБ, добавь плату только за превышение.','Вычисление доплаты: (gb - 10) * 70.','10 ГБ → 500; 12 ГБ → 640.'),
+T('2 · and','🌤️','Комфортная погода','Погода комфортная, если температура от 15 до 25 градусов включительно И ветер не сильнее 5 м/с. Выведи YES или NO.','temp, wind = map(int, input().split())',[L(0,'if','15','<=','temp','<=','25','and','wind','<=','5',':'),L(1,'print','(','"YES"',')'),L(0,'else',':'),L(1,'print','(','"NO"',')')],['<','>','>=','0','10','30','or','not','temp','wind','print','(','"OK"',')','and'], 'Слово «и» означает, что обе части должны быть верны. Температурные границы включены.','Свяжи диапазон температуры и ограничение скорости ветра через and.','20, 4 → YES; 20, 7 → NO.'),
+T('2 · and и or','🎢','Вход на аттракцион','Пройти можно, если возраст не меньше 12 лет И рост не меньше 150 см. Также можно пройти с 16 лет независимо от роста.','age, height = map(int, input().split())',[L(0,'if','age','>=','12','and','height','>=','150','or','age','>=','16',':'),L(1,'print','(','"YES"',')'),L(0,'else',':'),L(1,'print','(','"NO"',')')],['<','>','<=','100','140','180','and','or','not','age','height','print','(','"GO"',')','16'], 'Есть два способа пройти: выполнить оба требования по возрасту и росту ИЛИ достичь 16 лет.','Сначала объедини возраст и рост через and, затем добавь вариант через or.','12, 150 → YES; 15, 140 → NO; 16, 140 → YES.'),
+T('2 · несколько способов','📚','Отбор на курс','Ученик проходит, если математика не ниже 70 И информатика не ниже 60, ИЛИ хотя бы по одному предмету набрано 90 баллов.','math, informatics = map(int, input().split())',[L(0,'if','math','>=','70','and','informatics','>=','60','or','math','>=','90','or','informatics','>=','90',':'),L(1,'print','(','"YES"',')'),L(0,'else',':'),L(1,'print','(','"NO"',')')],['<','>','<=','50','65','80','and','or','not','math','informatics','print','(','"PASS"',')','90'], 'Основной путь требует выполнить два минимума. Два варианта с 90 баллами соединяются с ним через or.','Два минимальных порога должны выполниться вместе. Результат 90 и выше по любому предмету — отдельный путь.','70, 60 → YES; 90, 20 → YES; 69, 59 → NO.'),
+T('2 · диапазон и остаток','🔐','Чётное число в диапазоне','Выведи YES, если x находится от 10 до 50 включительно И делится на 2. Иначе выведи NO.','x = int(input())',[L(0,'if','10','<=','x','<=','50','and','x','%','2','==','0',':'),L(1,'print','(','"YES"',')'),L(0,'else',':'),L(1,'print','(','"NO"',')')],['<','>','!=','9','51','3','4','or','not','x','%','print','(','"EVEN"',')','and'], 'Нужны одновременно две проверки: диапазон и чётность. Остаток от деления на 2 должен быть равен нулю.','Используй and, потому что оба требования обязательны.','10 → YES; 11 → NO; 51 → NO.'),
+T('3 · elif и порядок','🏆','Выставляем оценку','Введены баллы и число дополнительных заданий. 5: баллов не меньше 85 и заданий хотя бы 2. 4: баллов не меньше 70 или баллов не меньше 65 и заданий хотя бы 3. 3: баллов не меньше 50. Иначе 2.','points, extra = map(int, input().split())',[L(0,'if','points','>=','85','and','extra','>=','2',':'),L(1,'grade','=','5'),L(0,'elif','points','>=','70','or','points','>=','65','and','extra','>=','3',':'),L(1,'grade','=','4'),L(0,'elif','points','>=','50',':'),L(1,'grade','=','3'),L(0,'else',':'),L(1,'grade','=','2'),L(0,'print','(','grade',')')],['<','>','1','3','4','6','and','or','not','points','extra','grade','print','(','5',')','elif'], 'Проверяй оценки сверху вниз. Сначала самое строгое условие на 5, затем на 4, на 3 и else.','Если начать с 50 баллов, программа назначит 3 раньше, чем проверит право на 5.','85, 2 → 5; 66, 3 → 4; 50, 0 → 3; 49, 4 → 2.'),
+T('3 · составное условие','🎓','Скидка на билет','Билет стоит 1200 рублей. Студентам скидка 20%. Всем остальным скидка 10%, если билет куплен раньше чем за 7 дней. Выведи цену.','is_student, days = map(int, input().split())\nprice = 1200',[L(0,'if','is_student','==','1',':'),L(1,'price','=','price','*','0.8'),L(0,'elif','days','>','7',':'),L(1,'price','=','price','*','0.9'),L(0,'print','(','price',')')],['<','>=','0','10','20','+','-','/','and','or','not','price','days','print','(','1200',')','else'], 'Первая ветка — для студента. Только если она не подошла, проверяем срок покупки.','elif исключает применение обеих скидок сразу.','Студент → 960; не студент, 10 дней → 1080; 5 дней → 1200.'),
+T('3 · or и and вместе','🎟️','Бесплатный вход','Вход бесплатный для ребёнка младше 7 лет ИЛИ для пенсионера старше 65 лет. Во всех остальных случаях билет стоит 500 рублей. Выведи цену.','age, is_pensioner = map(int, input().split())',[L(0,'if','age','<','7','or','age','>','65','and','is_pensioner','==','1',':'),L(1,'price','=','0'),L(0,'else',':'),L(1,'price','=','500'),L(0,'print','(','price',')')],['<=','>=','6','60','70','+','-','*','not','and','or','age','price','print','(','100',')','is_pensioner'], 'Ребёнку достаточно одного условия. Для пенсионной льготы нужны одновременно возраст и признак пенсионера.','Объедини два независимых основания через or; пенсионные условия — через and.','6, 0 → 0; 70, 1 → 0; 70, 0 → 500.'),
+T('3 · остаток и or','🧮','Делится на 3 или на 5','Выведи YES, если число делится на 3 ИЛИ на 5 без остатка. Иначе выведи NO.','n = int(input())',[L(0,'if','n','%','3','==','0','or','n','%','5','==','0',':'),L(1,'print','(','"YES"',')'),L(0,'else',':'),L(1,'print','(','"NO"',')')],['and','>','<','1','2','4','6','10','!=','n','%','print','(','"OK"',')','not'], 'Подойдут два независимых признака делимости. Достаточно, чтобы сработал хотя бы один.','Связка or здесь принципиальна: число может делиться только на 3 или только на 5.','9 → YES; 10 → YES; 7 → NO.'),
+T('4 · несколько условий','📅','Високосный год','Год високосный, если он делится на 400 ИЛИ делится на 4, но не делится на 100. Выведи YES или NO.','year = int(input())',[L(0,'if','year','%','400','==','0','or','year','%','4','==','0','and','year','%','100','!=','0',':'),L(1,'print','(','"YES"',')'),L(0,'else',':'),L(1,'print','(','"NO"',')')],['<','>','<=','100','200','300','and','or','not','year','%','==','!=','print','(','"LEAP"',')'], 'Високосный год делится на 400 либо делится на 4 и при этом не делится на 100.','Поставь or между общим правилом для 400 и правилом для 4/100.','2000 → YES; 1900 → NO; 2024 → YES.'),
+T('4 · диапазоны и вычисления','⚡','Стоимость электричества','Первые 100 кВт·ч стоят 5 рублей за единицу. Если расход больше 100, каждый следующий кВт·ч стоит 8 рублей. Выведи стоимость.','units = int(input())',[L(0,'if','units','<=','100',':'),L(1,'cost','=','units','*','5'),L(0,'else',':'),L(1,'cost','=','100','*','5','+','(','units','-','100',')','*','8'),L(0,'print','(','cost',')')],['<','>','>=','50','150','200','+','-','*','/','and','or','units','cost','print','(','100',')'], 'В первой ветке весь расход стоит по 5. Иначе первые 100 единиц считаются отдельно, остаток — по 8.','Во второй ветке посчитай 100 * 5, затем добавь (units - 100) * 8.','80 → 400; 120 → 660.'),
+T('4 · логика доступа','🖥️','Вход в систему','Вход разрешён, если пользователь — администратор с PIN-кодом 1234 ИЛИ у него включён временный пропуск. Выведи ALLOW или DENY.','is_admin, pin, pass_active = map(int, input().split())',[L(0,'if','pin','==','1234','and','is_admin','==','1','or','pass_active','==','1',':'),L(1,'print','(','"ALLOW"',')'),L(0,'else',':'),L(1,'print','(','"DENY"',')')],['<','>','!=','0','1111','4321','and','or','not','is_admin','pin','pass_active','print','(','"OK"',')','1234'], 'Чтобы пройти как администратор, нужны и правильный PIN, и статус администратора. Временный пропуск — другой путь.','В Python and выполняется раньше or, поэтому скобки здесь не обязательны. Два условия по обе стороны от and можно менять местами.','1, 1234, 0 → ALLOW; 0, 0, 1 → ALLOW; 1, 1111, 0 → DENY.'),
+T('4 · сложная логика','🌟','Кандидат на стипендию','Стипендия положена, если средний балл не ниже 85 И пропусков не больше 3, ИЛИ есть хотя бы одна победа в олимпиаде и средний балл не ниже 70. Выведи YES или NO.','average, absences, olympiads = map(int, input().split())',[L(0,'if','average','>=','85','and','absences','<=','3','or','olympiads','>=','1','and','average','>=','70',':'),L(1,'print','(','"YES"',')'),L(0,'else',':'),L(1,'print','(','"NO"',')')],['<','>','!=','0','2','5','and','or','not','average','absences','olympiads','print','(','"NO"',')','85'], 'Есть два пути получить стипендию: высокий средний балл и мало пропусков ИЛИ олимпиадная победа и балл от 70.','Внутри каждого пути должны выполниться оба условия; сами два пути соединяются через or.','90, 2, 0 → YES; 75, 8, 1 → YES; 80, 2, 0 → NO.'),
+T('4 · итоговый вызов','🏁','Умная цена заказа','Заказ дороже 5000 рублей получает скидку 15%. Иначе скидка 5%, если покупатель постоянный ИЛИ в заказе не меньше 5 товаров. Иначе скидки нет. Выведи итоговую цену.','price, items, loyal = map(int, input().split())',[L(0,'if','price','>','5000',':'),L(1,'price','=','price','*','0.85'),L(0,'elif','loyal','==','1','or','items','>=','5',':'),L(1,'price','=','price','*','0.95'),L(0,'print','(','price',')')],['<','<=','0','1','3','10','+','-','/','and','or','not','price','items','loyal','print','(','5000',')','else'], 'Сначала проверь самое крупное условие на 15%. Если оно ложно, проверь одно из двух оснований для 5%.','Используй elif: при заказе выше 5000 действует только большая скидка.','6000, 2, 0 → 5100; 4000, 5, 0 → 3800; 4000, 2, 0 → 4000.')
+];
+let current=0,assigned=[],completed=new Set();
+const $=id=>document.getElementById(id);
+function chunkLine(tokens){let result=[];for(let i=0;i<tokens.length;i++){let token=tokens[i],next=tokens[i+1];if(token==='print'&&next==='('){result.push('print(');i++;continue}if(/^[A-Za-z_]\w*$/.test(token)&&next==='='){result.push(token+' =');i++;continue}result.push(token)}return result}
+function makeBank(t){let id=0, correct=[];t.rows=t.code.map(row=>({indent:row.indent,tokens:chunkLine(row.tokens).map(text=>{let piece={id:id++,text,answer:true};correct.push(piece);return piece})}));t.answer=correct.map(x=>x.id);let pool=correct.concat(t.extra.map(text=>({id:id++,text,answer:false})));let need=correct.length;if(pool.length<=need){const fillers=['>','<','>=','<=','+','-','*','/','0','1','2','10','100','print','(',')'];while(pool.length<=need)pool.push({id:id++,text:fillers[id%fillers.length],answer:false})}t.pool=pool}
+tasks.forEach(makeBank);
+function render(){
+  const t=tasks[current];
+  assigned=Array(t.answer.length).fill(null);
+  $('taskCount').textContent=`Задача ${current+1} из ${tasks.length}`;
+  $('stars').textContent=`Выполнено: ${completed.size} из ${tasks.length}`;
+  $('progressBar').style.width=`${completed.size/tasks.length*100}%`;
+  const nav=$('taskNavigator');
+  nav.innerHTML='';
+  tasks.forEach((task,index)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='taskjump'+(index===current?' current':'')+(completed.has(index)?' done':'');
+    button.textContent=completed.has(index)?`${index+1} ✓`:`${index+1}`;
+    button.title=`Задача ${index+1}: ${task.title}`;
+    button.setAttribute('aria-label',`Перейти к задаче ${index+1}: ${task.title}`);
+    if(index===current)button.setAttribute('aria-current','step');
+    button.onclick=()=>{current=index;render()};
+    nav.appendChild(button);
+  });
+  $('level').textContent=t.level;
+  $('emoji').textContent=t.emoji;
+  $('title').textContent=t.title;
+  $('prompt').textContent=t.prompt;
+  $('starter').textContent=t.starter;
+  $('slots').innerHTML='';
+  let position=0;
+  t.rows.forEach(row=>{
+    const line=document.createElement('div');
+    line.className='codeline'+(row.indent?' indent':'');
+    row.tokens.forEach(()=>{
+      const slot=document.createElement('div');
+      const slotIndex=position++;
+      slot.className='slot';
+      slot.dataset.slot=slotIndex;
+      slot.innerHTML=`<span class="slotnum">${slotIndex+1}</span><span class="placeholder">?</span>`;
+      line.appendChild(slot);
+    });
+    $('slots').appendChild(line);
+  });
+  $('bank').innerHTML='';
+  const order=t.pool.map(piece=>piece.id);
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+  order.forEach(id=>{
+    const item=t.pool[id];
+    const piece=document.createElement('button');
+    piece.type='button';
+    piece.className='piece';
+    piece.dataset.id=id;
+    piece.textContent=item.text;
+    piece.setAttribute('aria-label',`Фрагмент ${item.text}`);
+    piece.onclick=()=>{
+      if(used(id))return;
+      const nextSlot=assigned.indexOf(null);
+      if(nextSlot!==-1)place(nextSlot,id);
+    };
+    $('bank').appendChild(piece);
+  });
+  $('feedback').className='feedback';
+  $('feedback').textContent='';
+  $('check').style.display='';
+  $('next').style.display=completed.has(current)?'':'none';
+  $('check').disabled=false;
+}
+function used(id){return assigned.includes(id)}function place(slot,id){if(used(id)&&assigned[slot]!==id)return;assigned=assigned.map(x=>x===id?null:x);assigned[slot]=id;paintSlots()}
+function paintSlots(){document.querySelectorAll('.slot').forEach((s,i)=>{s.classList.toggle('filled',assigned[i]!==null);if(assigned[i]===null)s.innerHTML=`<span class="slotnum">${i+1}</span><span class="placeholder">?</span>`;else{s.innerHTML=`<span class="text"></span><button class="remove" aria-label="Убрать фрагмент">×</button>`;s.querySelector('.text').textContent=tasks[current].pool[assigned[i]].text;s.querySelector('.remove').onclick=e=>{e.stopPropagation();assigned=assigned.map((value,index)=>index<i?value:null);paintSlots()}}});document.querySelectorAll('.piece').forEach(p=>p.classList.toggle('used',used(Number(p.dataset.id))))}
+function canonicalCondition(tokens){
+  let p=0;
+  function combine(operator,parts){
+    let flat=[];
+    parts.forEach(part=>{if(part[0]===operator)flat.push(...part.slice(1));else flat.push(part)});
+    flat.sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+    return [operator,...flat];
+  }
+  function parseOr(){let parts=[parseAnd()];while(tokens[p]==='or'){p++;parts.push(parseAnd())}return parts.length===1?parts[0]:combine('or',parts)}
+  function parseAnd(){let parts=[parsePrimary()];while(tokens[p]==='and'){p++;parts.push(parsePrimary())}return parts.length===1?parts[0]:combine('and',parts)}
+  function parsePrimary(){
+    if(tokens[p]==='('){p++;let node=parseOr();if(tokens[p]!==')')throw Error('скобка');p++;return node}
+    let atom=[],depth=0;
+    while(p<tokens.length){let token=tokens[p];if(depth===0&&(token==='and'||token==='or'||token===')'))break;if(token==='(')depth++;if(token===')')depth--;atom.push(token);p++}
+    if(!atom.length)throw Error('условие');
+    return ['atom',atom.join(' ')];
+  }
+  let tree=parseOr();if(p!==tokens.length)throw Error('лишние токены');return JSON.stringify(tree);
+}
+function programMatches(t,actual){
+  let cursor=0;
+  for(const row of t.rows){
+    const expected=row.tokens.map(piece=>piece.text), got=actual.slice(cursor,cursor+expected.length);cursor+=expected.length;
+    if(got.length!==expected.length||got.includes(null))return false;
+    const conditional=expected[0]==='if'||expected[0]==='elif';
+    if(conditional){
+      if(got[0]!==expected[0]||got[got.length-1]!==':')return false;
+      try{if(canonicalCondition(got.slice(1,-1))!==canonicalCondition(expected.slice(1,-1)))return false}catch{return false}
+    }else if(got.some((token,index)=>token!==expected[index]))return false;
+  }
+  return cursor===actual.length;
+}
+$('check').onclick=()=>{let t=tasks[current],actual=assigned.map(x=>x===null?null:t.pool[x].text),ok=programMatches(t,actual);let f=$('feedback');f.className='feedback show '+(ok?'ok':'no');if(ok){completed.add(current);f.innerHTML=`✅ Верно! ${t.explain}<br><b>${t.test}</b>`;$('check').style.display='none';$('next').style.display='';$('stars').textContent=`Выполнено: ${completed.size} из ${tasks.length}`;$('progressBar').style.width=`${completed.size/tasks.length*100}%`}else{f.textContent=assigned.includes(null)?'Заполни все пустые места, затем проверь ещё раз.':'Пока не совсем. Проверь порядок токенов и условие, затем попробуй снова.'}};
+$('hint').onclick=()=>{let f=$('feedback');f.className='feedback show hint';f.textContent='💡 '+tasks[current].hint};$('reset').onclick=render;$('next').onclick=()=>{if(current<tasks.length-1){current++;render();$('practice').scrollIntoView({behavior:'smooth',block:'start'})}else{$('practice').innerHTML=`<div class="completion"><div class="badge">🎉</div><h2>Квест пройден!</h2><p>Ты собрал(а) программы с простыми и составными условиями, арифметическими операциями и несколькими ветками.</p><p>Решено задач: <b>${completed.size} из ${tasks.length}</b></p><button class="btn primary" onclick="current=0;completed.clear();render()">Пройти ещё раз</button></div>`}};render();
+</script>
+</body></html>
