@@ -35,16 +35,30 @@ function refreshNav(){
 }
 function draw(){
  const idx=state.current,t=tasks[idx],draft=state.answers[idx],first=draft.indexOf(null),used=draft.filter(x=>x!==null);
- $('editor').replaceChildren(...draft.map((line,i)=>{const row=document.createElement('div');row.className='row';const num=document.createElement('small');num.textContent=i+1;const slot=document.createElement('span');slot.style.marginLeft=(t.depth[i]*1.4)+'em';slot.className='slot'+(i===first?' nextslot':'');slot.textContent=line??(i===first?'Следующая строка':'···');row.append(num,slot);if(line!==null){const remove=button('×',()=>edit(i,null),'del');remove.setAttribute('aria-label','Убрать строку '+(i+1));row.append(remove)}return row}));
- const bank=[...t.lines,...t.extra];const counts=new Map();for(const text of bank)counts.set(text,(counts.get(text)||0)+1);
- $('bank').replaceChildren(...t.order.map(line=>{const left=counts.get(line)-used.filter(x=>x===line).length;const b=button(line+(counts.get(line)>1?'  ×'+left:''),()=>edit(first,line),'card');b.disabled=left<=0||first<0;return b}));
+ $('editor').replaceChildren(...draft.map((line,i)=>{const row=document.createElement('div');row.className='row';const num=document.createElement('small');num.textContent=i+1;const slot=document.createElement('span');slot.style.marginLeft=(t.depth[i]*1.4)+'em';slot.className='slot'+(i===first?' nextslot':'');slot.textContent=t.cards[line]??(i===first?'Следующая строка':'···');row.append(num,slot);if(line!==null){const remove=button('×',()=>edit(i,null),'del');remove.setAttribute('aria-label','Убрать строку '+(i+1));row.append(remove)}return row}));
+ $('bank').replaceChildren(...t.order.map(id=>{
+   const card=button(t.cards[id],()=>edit(first,id),'card');
+   card.disabled=used.includes(id)||first<0;
+   return card;
+ }));
  refreshNav();
 }
 function edit(i,value){if(i<0)return;state.answers[state.current][i]=value;delete state.solved[state.current];save();message('');draw()}
 for(const t of tasks){
  const headers=['for i in range(n):','for i in range(n - 1):','while a != 0:','while a == 0:'];
  for(const line of headers)if(!t.lines.includes(line)&&!t.extra.includes(line))t.extra.push(line);
- t.order=[...new Set([...t.lines,...t.extra])];for(let i=t.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[t.order[i],t.order[j]]=[t.order[j],t.order[i]]}}
+ t.cards=[...t.lines,...t.extra];
+ t.order=t.cards.map((_,id)=>id);
+ const draft=state.answers[tasks.indexOf(t)];
+ if(Array.isArray(draft)&&draft.some(line=>typeof line==='string')){
+   const taken=new Set();
+   state.answers[tasks.indexOf(t)]=draft.map(line=>{
+     const id=t.cards.findIndex((text,i)=>text===line&&!taken.has(i));
+     if(id<0)return null;
+     taken.add(id);return id;
+   });
+ }
+ for(let i=t.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[t.order[i],t.order[j]]=[t.order[j],t.order[i]]}}
 function render(){
  const i=state.current,t=tasks[i];if(!Array.isArray(state.answers[i])||state.answers[i].length!==t.lines.length)state.answers[i]=Array(t.lines.length).fill(null);
  $('number').textContent='Задача '+(i+1)+' из 20';$('title').textContent=t.title;$('desc').textContent=t.desc;
@@ -94,7 +108,7 @@ function run(lines,depth,input){
  }}
  block(0,lines.length);if(pos!==input.length)throw Error('Прочитаны не все входные числа.');return out
 }
-$('check').onclick=()=>{const i=state.current,t=tasks[i],lines=state.answers[i];if(lines.includes(null))return message('Осталось заполнить строк: '+lines.filter(x=>x===null).length+'.');
+$('check').onclick=()=>{const i=state.current,t=tasks[i],lines=state.answers[i].map(id=>t.cards[id]??null);if(lines.includes(null))return message('Осталось заполнить строк: '+lines.filter(x=>x===null).length+'.');
  for(const test of t.tests){let out;try{out=run(lines,t.depth,test.input)}catch(e){return message(e.message+'\nВвод: '+test.input.join(' → '))}
  if(out.length!==test.out.length||!out.every((v,i)=>typeof v===typeof test.out[i]&&(typeof v==='number'?Math.abs(v-test.out[i])<1e-8:v===test.out[i])))return message('Ввод: '+test.input.join(' → ')+'\nОжидалось: '+test.out.join(' · ')+'\nПолучилось: '+(out.join(' · ')||'нет вывода'))}
  state.solved[i]=true;save();refreshNav();message(Object.keys(state.solved).length===20?'Все 20 задач решены!':'Верно! Программа прошла все проверочные наборы.',true)};

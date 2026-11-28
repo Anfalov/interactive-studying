@@ -25,7 +25,7 @@
 
 <b>if</b> age &gt;= 16 <b>or</b> height &gt;= 180:
     print("Можно")</div><p>В Python можно записывать двойное неравенство: <code>10 &lt;= x &lt;= 20</code>. Для проверки чётности подойдёт <code>x % 2 == 0</code>.</p><div class="callout">💡 Отступы важны: строки внутри <code>if</code>, <code>elif</code> и <code>else</code> сдвигаются на 4 пробела.</div></aside>
-<section class="card practice" id="practice"><div class="tasknav"><span id="taskCount">Задача 1 из 9</span><span id="stars">☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆</span></div><div class="progress"><i id="progressBar"></i></div><div class="nav-caption">Перейти к задаче</div><nav class="taskgrid" id="taskNavigator" aria-label="Выбор задачи"></nav><div class="taskhead"><div><div class="level" id="level"></div><h2 class="task-title" id="title"></h2></div><div style="font-size:1.8rem" id="emoji" aria-hidden="true">🧩</div></div><div class="task-prompt"><p id="prompt"></p></div><div class="starter-label">Начало программы</div><div class="starter" id="starter"></div><div class="label">Нажимай на фрагменты — они подставятся по порядку</div><div class="slotlist" id="slots"></div><div class="label">Банк фрагментов · здесь есть лишние строки</div><div class="bank" id="bank" aria-label="Фрагменты кода"></div><div class="controls"><button class="btn primary" id="check">Проверить код</button><button class="btn" id="hint">Подсказка</button><button class="btn" id="reset">Начать заново</button><button class="btn primary" id="next" style="display:none">Следующая задача →</button></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><p class="footnote">Можно перетаскивать фрагменты мышью или нажать на фрагмент, а затем на нужное место. Каждый фрагмент — отдельный токен: имя, число, знак, скобка или команда. На телефоне удобнее нажимать.</p></section></div>
+<section class="card practice" id="practice"><div class="tasknav"><span id="taskCount">Задача 1 из 20</span><span id="stars">Выполнено: 0 из 20</span></div><div class="progress"><i id="progressBar"></i></div><div class="nav-caption">Перейти к задаче</div><nav class="taskgrid" id="taskNavigator" aria-label="Выбор задачи"></nav><div class="taskhead"><div><div class="level" id="level"></div><h2 class="task-title" id="title"></h2></div><div style="font-size:1.8rem" id="emoji" aria-hidden="true">🧩</div></div><div class="task-prompt"><p id="prompt"></p></div><div class="starter-label">Начало программы</div><div class="starter" id="starter"></div><div class="label">Нажимай на фрагменты — они подставятся по порядку</div><div class="slotlist" id="slots"></div><div class="label">Банк фрагментов · здесь есть лишние строки</div><div class="bank" id="bank" aria-label="Фрагменты кода"></div><div class="controls"><button class="btn primary" id="check">Проверить код</button><button class="btn" id="hint">Подсказка</button><button class="btn" id="reset">Очистить задачу</button><button class="btn primary" id="next" style="display:none">Следующая задача →</button></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><p class="footnote">Нажимай на карточки по порядку. Чтобы заменить один фрагмент, нажми × рядом с ним и выбери другой. Черновики сохраняются в этом браузере.</p><div id="finish" class="completion" hidden><h2>Квест пройден!</h2><p>Решены все 20 задач.</p><button id="restart" class="btn primary">Пройти ещё раз</button></div></section></div>
 </main>
 <script>
 function L(indent,...tokens){return {indent,tokens}}
@@ -56,10 +56,56 @@ let current=0,assigned=[],completed=new Set();
 const $=id=>document.getElementById(id);
 function chunkLine(tokens){let result=[];for(let i=0;i<tokens.length;i++){let token=tokens[i],next=tokens[i+1];if(token==='print'&&next==='('){result.push('print(');i++;continue}if(/^[A-Za-z_]\w*$/.test(token)&&next==='='){result.push(token+' =');i++;continue}result.push(token)}return result}
 function makeBank(t){let id=0, correct=[];t.rows=t.code.map(row=>({indent:row.indent,tokens:chunkLine(row.tokens).map(text=>{let piece={id:id++,text,answer:true};correct.push(piece);return piece})}));t.answer=correct.map(x=>x.id);let pool=correct.concat(t.extra.map(text=>({id:id++,text,answer:false})));let need=correct.length;if(pool.length<=need){const fillers=['>','<','>=','<=','+','-','*','/','0','1','2','10','100','print','(',')'];while(pool.length<=need)pool.push({id:id++,text:fillers[id%fillers.length],answer:false})}t.pool=pool}
-tasks.forEach(makeBank);
+tasks.forEach(task=>{
+  makeBank(task);
+  // Offer enough mirrored signs even for a reversed chained comparison.
+  const mirror={'<':'>','<=':'>=','>':'<','>=':'<='};
+  for(const [op,other] of Object.entries(mirror)){
+    const needed=task.answer.filter(id=>task.pool[id].text===op||task.pool[id].text===other).length;
+    const available=task.pool.filter(piece=>piece.text===other).length;
+    for(let n=available;n<needed;n++)task.pool.push({id:task.pool.length,text:other,answer:false});
+  }
+});
+const storageKey='python-conditions-progress-v1';
+let drafts={};
+try{
+  const data=JSON.parse(localStorage.getItem(storageKey));
+  if(data){
+    for(const [i,task] of tasks.entries()){
+      const draft=data.drafts?.[i];
+      if(!Array.isArray(draft)||draft.length!==task.answer.length)continue;
+      if(!draft.every(id=>id===null||(Number.isInteger(id)&&task.pool[id])))continue;
+      drafts[i]=draft;
+      if(data.completed?.includes(i)&&programMatches(task,draft.map(id=>task.pool[id]?.text??null)))completed.add(i);
+    }
+    if(Number.isInteger(data.current)&&tasks[data.current])current=data.current;
+  }
+}catch{}
+function save(){
+  drafts[current]=assigned.slice();
+  try{localStorage.setItem(storageKey,JSON.stringify({current,drafts,completed:[...completed]}))}catch{}
+}
+function updateProgress(){
+  $('stars').textContent='Выполнено: '+completed.size+' из '+tasks.length;
+  $('progressBar').style.width=(100*completed.size/tasks.length)+'%';
+  document.querySelectorAll('.taskjump').forEach((button,i)=>{
+    button.classList.toggle('done',completed.has(i));
+    button.textContent=(i+1)+(completed.has(i)?' ✓':'');
+  });
+  $('finish').hidden=completed.size!==tasks.length;
+  $('next').style.display=completed.has(current)&&completed.size<tasks.length?'':'none';
+  $('check').style.display=completed.has(current)?'none':'';
+}
+function edit(slot,id){
+  assigned[slot]=id;
+  completed.delete(current);
+  $('feedback').className='feedback';
+  $('feedback').textContent='';
+  save();paintSlots();updateProgress();
+}
 function render(){
   const t=tasks[current];
-  assigned=Array(t.answer.length).fill(null);
+  assigned=drafts[current]?.slice()??Array(t.answer.length).fill(null);
   $('taskCount').textContent=`Задача ${current+1} из ${tasks.length}`;
   $('stars').textContent=`Выполнено: ${completed.size} из ${tasks.length}`;
   $('progressBar').style.width=`${completed.size/tasks.length*100}%`;
@@ -73,7 +119,7 @@ function render(){
     button.title=`Задача ${index+1}: ${task.title}`;
     button.setAttribute('aria-label',`Перейти к задаче ${index+1}: ${task.title}`);
     if(index===current)button.setAttribute('aria-current','step');
-    button.onclick=()=>{current=index;render()};
+    button.onclick=()=>{current=index;render();save()};
     nav.appendChild(button);
   });
   $('level').textContent=t.level;
@@ -121,10 +167,11 @@ function render(){
   $('feedback').textContent='';
   $('check').style.display='';
   $('next').style.display=completed.has(current)?'':'none';
-  $('check').disabled=false;
+  paintSlots();updateProgress();
+  if(completed.has(current)){ $('feedback').className='feedback show ok';$('feedback').textContent='Задача решена.' }
 }
-function used(id){return assigned.includes(id)}function place(slot,id){if(used(id)&&assigned[slot]!==id)return;assigned=assigned.map(x=>x===id?null:x);assigned[slot]=id;paintSlots()}
-function paintSlots(){document.querySelectorAll('.slot').forEach((s,i)=>{s.classList.toggle('filled',assigned[i]!==null);if(assigned[i]===null)s.innerHTML=`<span class="slotnum">${i+1}</span><span class="placeholder">?</span>`;else{s.innerHTML=`<span class="text"></span><button class="remove" aria-label="Убрать фрагмент">×</button>`;s.querySelector('.text').textContent=tasks[current].pool[assigned[i]].text;s.querySelector('.remove').onclick=e=>{e.stopPropagation();assigned=assigned.map((value,index)=>index<i?value:null);paintSlots()}}});document.querySelectorAll('.piece').forEach(p=>p.classList.toggle('used',used(Number(p.dataset.id))))}
+function used(id){return assigned.includes(id)}function place(slot,id){if(used(id)&&assigned[slot]!==id)return;edit(slot,id)}
+function paintSlots(){document.querySelectorAll('.slot').forEach((s,i)=>{s.classList.toggle('filled',assigned[i]!==null);if(assigned[i]===null)s.innerHTML=`<span class="slotnum">${i+1}</span><span class="placeholder">?</span>`;else{s.innerHTML=`<span class="text"></span><button class="remove" aria-label="Убрать фрагмент">×</button>`;s.querySelector('.text').textContent=tasks[current].pool[assigned[i]].text;s.querySelector('.remove').onclick=e=>{e.stopPropagation();edit(i,null)}}});document.querySelectorAll('.piece').forEach(p=>p.classList.toggle('used',used(Number(p.dataset.id))))}
 function canonicalCondition(tokens){
   let p=0;
   function combine(operator,parts){
@@ -140,7 +187,20 @@ function canonicalCondition(tokens){
     let atom=[],depth=0;
     while(p<tokens.length){let token=tokens[p];if(depth===0&&(token==='and'||token==='or'||token===')'))break;if(token==='(')depth++;if(token===')')depth--;atom.push(token);p++}
     if(!atom.length)throw Error('условие');
-    return ['atom',atom.join(' ')];
+    const reverse={'<':'>','>':'<','<=':'>=','>=':'<=','==':'==','!=':'!='};
+    const parts=[],operators=[];
+    let operand=[];
+    for(const text of atom){
+      if(Object.hasOwn(reverse,text)){parts.push(operand.join(' '));operators.push(text);operand=[]}
+      else operand.push(text);
+    }
+    parts.push(operand.join(' '));
+    if(!operators.length||parts.some(part=>!part))throw Error('сравнение');
+    const pairs=operators.map((op,i)=>{
+      const left=parts[i],right=parts[i+1];
+      return left<=right?['comparison',left,op,right]:['comparison',right,reverse[op],left];
+    });
+    return pairs.length===1?pairs[0]:combine('and',pairs);
   }
   let tree=parseOr();if(p!==tokens.length)throw Error('лишние токены');return JSON.stringify(tree);
 }
@@ -157,7 +217,25 @@ function programMatches(t,actual){
   }
   return cursor===actual.length;
 }
-$('check').onclick=()=>{let t=tasks[current],actual=assigned.map(x=>x===null?null:t.pool[x].text),ok=programMatches(t,actual);let f=$('feedback');f.className='feedback show '+(ok?'ok':'no');if(ok){completed.add(current);f.innerHTML=`✅ Верно! ${t.explain}<br><b>${t.test}</b>`;$('check').style.display='none';$('next').style.display='';$('stars').textContent=`Выполнено: ${completed.size} из ${tasks.length}`;$('progressBar').style.width=`${completed.size/tasks.length*100}%`}else{f.textContent=assigned.includes(null)?'Заполни все пустые места, затем проверь ещё раз.':'Пока не совсем. Проверь порядок токенов и условие, затем попробуй снова.'}};
-$('hint').onclick=()=>{let f=$('feedback');f.className='feedback show hint';f.textContent='💡 '+tasks[current].hint};$('reset').onclick=render;$('next').onclick=()=>{if(current<tasks.length-1){current++;render();$('practice').scrollIntoView({behavior:'smooth',block:'start'})}else{$('practice').innerHTML=`<div class="completion"><div class="badge">🎉</div><h2>Квест пройден!</h2><p>Ты собрал(а) программы с простыми и составными условиями, арифметическими операциями и несколькими ветками.</p><p>Решено задач: <b>${completed.size} из ${tasks.length}</b></p><button class="btn primary" onclick="current=0;completed.clear();render()">Пройти ещё раз</button></div>`}};render();
+$('check').onclick=()=>{
+  const t=tasks[current], values=assigned.map(id=>t.pool[id]?.text??null);
+  const ok=programMatches(t,values), feedback=$('feedback');
+  feedback.className='feedback show '+(ok?'ok':'no');
+  feedback.textContent=ok?'Верно! '+t.explain+' '+t.test:values.includes(null)?'Заполни все пустые места.':'Проверь условие, порядок веток и вычисления.';
+  if(ok){completed.add(current);save();updateProgress()}
+};
+$('hint').onclick=()=>{const f=$('feedback');f.className='feedback show hint';f.textContent=tasks[current].hint};
+$('reset').onclick=()=>{delete drafts[current];completed.delete(current);render();save()};
+$('next').onclick=()=>{
+  for(let step=1;step<=tasks.length;step++){
+    const i=(current+step)%tasks.length;
+    if(!completed.has(i)){current=i;render();save();$('practice').scrollIntoView();break}
+  }
+};
+$('restart').onclick=()=>{
+  if(!confirm('Сбросить все решения и начать квест заново?'))return;
+  drafts={};completed.clear();current=0;render();save();$('practice').scrollIntoView();
+};
+render();
 </script>
 </body></html>
