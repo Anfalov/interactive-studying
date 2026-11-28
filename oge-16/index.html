@@ -4,9 +4,9 @@
 .trainer-home{display:inline-block;margin:0 0 12px;padding:4px 0;color:#354e64;font-weight:600;text-decoration:underline;text-underline-offset:3px}.trainer-home:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style></head><body><main><a class="trainer-home" href="../">← Все тренажёры</a><header><div><small>Информатика · ОГЭ · Задание 16</small><h1>Циклы в Python</h1><div>Соберите программу из строк и проверьте её на нескольких наборах данных.</div></div><span class="art" aria-hidden="true">↻</span></header>
 <details><summary>Памятка по циклам</summary><p><code>for i in range(n):</code> выполняет тело цикла ровно <code>n</code> раз. Считайте <code>n</code> до цикла, а очередное значение — внутри.</p><p><code>while a != 0:</code> проверяет уже прочитанное число. Прочитайте первое число перед циклом, следующее — в конце каждого прохода. Завершающий ноль в расчёт не входит.</p><p>Сумма и счётчик начинаются с нуля. Чтобы сложить значения, прибавляйте <code>a</code>; чтобы посчитать их количество — <code>1</code>. Для среднего нужны оба результата. До деления проверьте, нашлись ли подходящие значения.</p><p>Для минимума начните с числа выше допустимого диапазона, для максимума — ниже всех подходящих значений. Последняя цифра в системе с основанием <code>b</code> равна <code>a % b</code>.</p></details>
 <nav><div class="top"><b>Выбор задачи</b><span id="progress"></span></div><div class="numbers" id="numbers"></div></nav>
-<article><div class="tasktop"><b id="mode" class="tag"></b><span id="number" class="muted"></span></div><h2 id="title"></h2><p id="desc" class="intro"></p><p id="input" class="muted"></p>
+<article><div class="tasktop"><span id="number" class="muted"></span></div><h2 id="title"></h2><p id="desc" class="intro"></p><p id="input" class="muted"></p>
 <div class="io"><div><b>Пример ввода</b><code id="example"></code></div><div><b>Вывод</b><code id="output"></code></div></div><small>Условие изложено для тренажёра. <a id="source" target="_blank" rel="noopener"></a></small>
-<div class="work"><section><h3>Ваша программа</h3><p class="muted">Отступы уже расставлены. Нажмите ×, чтобы заменить строку.</p><div class="editor" id="editor"></div></section><section><h3>Банк строк</h3><p class="muted">Нажатие заполняет первое свободное место. Есть лишние строки.</p><div class="bank" id="bank"></div></section></div>
+<div class="work"><section><h3>Ваша программа</h3><p class="muted">Выберите цикл по формату ввода. Отступы уже расставлены. Нажмите ×, чтобы заменить строку.</p><div class="editor" id="editor"></div></section><section><h3>Банк строк</h3><p class="muted">Нажатие заполняет первое свободное место. Есть лишние строки.</p><div class="bank" id="bank"></div></section></div>
 <div class="controls"><button id="check" class="primary">Проверить программу</button><button id="hint">Подсказка</button><button id="clear">Очистить задачу</button><button id="next" hidden>К следующей нерешённой →</button></div><div id="msg" class="msg" role="status" hidden></div></article><footer>Черновики и решённые задачи сохраняются в этом браузере. <button id="restart" class="reset">Начать весь тренажёр заново</button></footer></main>
 <script>
 'use strict';
@@ -30,7 +30,7 @@ function message(text,success=false){$('msg').textContent=text;$('msg').classNam
 function refreshNav(){
  const count=tasks.filter((_,i)=>state.solved[i]).length;
  $('progress').textContent='Решено '+count+' из '+tasks.length;
- $('numbers').replaceChildren(...tasks.map((t,i)=>{const b=button(String(i+1)+(state.solved[i]?' ✓':''),()=>{state.current=i;save();render()},state.solved[i]?'done':'');b.title=t.mode+' · '+t.title;b.setAttribute('aria-label','Задача '+(i+1)+'. '+t.title);if(i===state.current)b.setAttribute('aria-current','step');return b}));
+ $('numbers').replaceChildren(...tasks.map((t,i)=>{const b=button(String(i+1)+(state.solved[i]?' ✓':''),()=>{state.current=i;save();render()},state.solved[i]?'done':'');b.title=t.title;b.setAttribute('aria-label','Задача '+(i+1)+'. '+t.title);if(i===state.current)b.setAttribute('aria-current','step');return b}));
  $('next').hidden=!state.solved[state.current]||count===tasks.length;
 }
 function draw(){
@@ -41,16 +41,19 @@ function draw(){
  refreshNav();
 }
 function edit(i,value){if(i<0)return;state.answers[state.current][i]=value;delete state.solved[state.current];save();message('');draw()}
-for(const t of tasks){t.order=[...new Set([...t.lines,...t.extra])];for(let i=t.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[t.order[i],t.order[j]]=[t.order[j],t.order[i]]}}
+for(const t of tasks){
+ const headers=['for i in range(n):','for i in range(n - 1):','while a != 0:','while a == 0:'];
+ for(const line of headers)if(!t.lines.includes(line)&&!t.extra.includes(line))t.extra.push(line);
+ t.order=[...new Set([...t.lines,...t.extra])];for(let i=t.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[t.order[i],t.order[j]]=[t.order[j],t.order[i]]}}
 function render(){
  const i=state.current,t=tasks[i];if(!Array.isArray(state.answers[i])||state.answers[i].length!==t.lines.length)state.answers[i]=Array(t.lines.length).fill(null);
- $('number').textContent='Задача '+(i+1)+' из 20';$('mode').textContent=t.mode;$('mode').className='tag '+t.mode;$('title').textContent=t.title;$('desc').textContent=t.desc;
+ $('number').textContent='Задача '+(i+1)+' из 20';$('title').textContent=t.title;$('desc').textContent=t.desc;
  const domain=t.domain+(t.limit&&t.domain.includes('числа')?' (по модулю не больше '+t.limit+')':'');
  $('input').textContent=(t.mode==='while'?'Вводите '+domain+' по одному в строке. Последняя строка — 0, признак конца ввода.':'В первой строке — количество n ≥ 1. Далее идут '+domain+', каждое значение с новой строки.');
  $('example').textContent=t.tests[0].input.join('\n');$('output').textContent=t.tests[0].out.join('\n');$('source').textContent=t.src[0]+' ↗';$('source').href=t.src[1];message(state.solved[i]?'Задача решена.':'',true);draw();
 }
 // Only the fixed Python statements printed on the cards are interpreted.
-function run(lines,depth,input,mode){
+function run(lines,depth,input){
  let pos=0,steps=0,pc=0;const vars=new Map(),out=[],ends=[];
  for(let i=0;i<lines.length;i++){let end=i+1;while(end<lines.length&&depth[end]>depth[i])end++;ends[i]=end}
  const fail=m=>{throw Error('Строка '+(pc+1)+': '+m)};
@@ -71,7 +74,7 @@ function run(lines,depth,input,mode){
    default:fail('неизвестная операция.')
   }
  }
- const ops=lines.map(x=>commands[x]);if(ops.filter(x=>['for','while'].includes(x[0])).length!==1||!ops.some(x=>x[0]===mode))throw Error('Используйте один цикл '+mode+'.');
+ const ops=lines.map(x=>commands[x]);if(ops.filter(x=>['for','while'].includes(x[0])).length!==1)throw Error('В программе должен быть один цикл. Сверьтесь с форматом ввода.');
  const alternatives=new Set();
  for(let i=0;i<ops.length;i++){
   pc=i;
@@ -92,7 +95,7 @@ function run(lines,depth,input,mode){
  block(0,lines.length);if(pos!==input.length)throw Error('Прочитаны не все входные числа.');return out
 }
 $('check').onclick=()=>{const i=state.current,t=tasks[i],lines=state.answers[i];if(lines.includes(null))return message('Осталось заполнить строк: '+lines.filter(x=>x===null).length+'.');
- for(const test of t.tests){let out;try{out=run(lines,t.depth,test.input,t.mode)}catch(e){return message(e.message+'\nВвод: '+test.input.join(' → '))}
+ for(const test of t.tests){let out;try{out=run(lines,t.depth,test.input)}catch(e){return message(e.message+'\nВвод: '+test.input.join(' → '))}
  if(out.length!==test.out.length||!out.every((v,i)=>typeof v===typeof test.out[i]&&(typeof v==='number'?Math.abs(v-test.out[i])<1e-8:v===test.out[i])))return message('Ввод: '+test.input.join(' → ')+'\nОжидалось: '+test.out.join(' · ')+'\nПолучилось: '+(out.join(' · ')||'нет вывода'))}
  state.solved[i]=true;save();refreshNav();message(Object.keys(state.solved).length===20?'Все 20 задач решены!':'Верно! Программа прошла все проверочные наборы.',true)};
 const tips={sum:'Прибавляйте значение числа, прошедшего проверку.',count:'Каждое совпадение увеличивает счётчик ровно на один.',min:'Кандидат заменяет минимум, если он меньше.',max:'Сравнивайте подходящее число с лучшим из уже найденных.',avg:'Сумма и количество должны относиться к одной выборке. Сначала проверьте знаменатель.',minNO:'Начните с числа выше верхней границы. Если оно не изменилось, выведите NO.',maxNO:'Все значения положительны: ноль можно использовать как признак пустой выборки.',exam:'Один счётчик нужен для результатов ниже половины, отдельная отметка — для максимального балла.',temp:'В сумму входят все дни, в счётчик — только дни с температурой выше нуля.',quiz:'Обновляйте рекорд и независимо отслеживайте нулевые результаты.',speed:'Суммируйте скорости всех машин. Граница 40 входит в проверку медленных машин.'};
