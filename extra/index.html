@@ -1,0 +1,122 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Дополнительные задания · Python</title>
+<style>
+:root{--ink:#1e3040;--sub:#526678;--bg:#f4f4ef;--line:#cdd6d6;--sea:#08675c;--light:#e0f2e9;--purple:#504387;--violet:#efebfa;color-scheme:light}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1190px;margin:auto;padding:24px}header{border-radius:24px;background:#183b3a;color:white;padding:26px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px}h1{font-size:clamp(28px,5vw,52px);line-height:1.1;letter-spacing:-.04em;margin:5px 0}h2,h3,p{margin:0 0 9px}h2{font-size:clamp(24px,3vw,34px);line-height:1.15}h3{font-size:18px}header small{color:#bbdfce;font-weight:700}.art{font:700 clamp(35px,5vw,68px) monospace;color:#b7dfab}details,nav,article{background:white;border:1px solid var(--line);border-radius:18px;padding:16px 22px;margin-top:14px}summary{cursor:pointer;font-weight:750}details p{margin:10px 0}nav .top,.tasktop,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}.numbers{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0 0}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:7px;background:#fff}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ad6623;outline-offset:2px}button:hover:not(:disabled){border-color:var(--sea);background:#edf7f4}.numbers button{padding:6px 1px;font-weight:650}.numbers [aria-current]{background:var(--ink)!important;color:white}.done:not([aria-current]){background:#d1eddb}.tasktop{justify-content:flex-start;margin-bottom:12px}.tag{padding:2px 11px;border-radius:20px;background:var(--light);color:var(--sea);font-weight:750}.for{background:var(--violet);color:var(--purple)}.muted,small{color:var(--sub)}.intro{max-width:85ch}.io{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;padding:12px 15px;background:#f4f6f4;border-radius:10px;margin:10px 0}.io b{font-size:.85rem}.io code{display:block;white-space:pre-wrap}a{color:#22626c;text-underline-offset:3px}article{padding:22px 25px}.work{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}.editor{background:#f8faf9;border-radius:12px;border:1px solid var(--line);padding:8px}.row{display:flex;align-items:center;gap:6px;min-height:36px;border-bottom:1px solid #e1e6e4}.row:last-child{border:0}.row small{width:20px;text-align:right;color:#73877e;font:12px monospace}.slot{flex:1;min-width:0;font:14px/1.4 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.nextslot{color:#096557;background:#dfefe7;border-radius:6px;padding:3px 6px}.del{font:16px/1 monospace;padding:4px;border:0;background:transparent}.bank{display:grid;gap:6px}.card{font:15px/1.35 ui-monospace,Consolas,monospace;text-align:left;overflow-wrap:anywhere;padding:8px 12px}.card:disabled{opacity:.42;background:#eff1ee;cursor:default}.controls{justify-content:flex-start}.primary{background:var(--sea);color:white;font-weight:700;padding:8px 16px}.primary:hover:not(:disabled){background:#124f47}.msg{padding:10px 14px;margin-top:12px;border-radius:9px;background:#fbefdb;white-space:pre-wrap}.msg.ok{background:var(--light)}[hidden]{display:none!important}footer{padding:16px 0;color:var(--sub);font-size:.87rem}.reset{font-size:.87rem}code{font-family:ui-monospace,Consolas,monospace}@media(max-width:850px){.numbers{grid-template-columns:repeat(6,1fr)}}@media(max-width:660px){main{padding:10px}article,nav,details,header{padding:16px}.work{grid-template-columns:1fr}.numbers{grid-template-columns:repeat(3,1fr)}.bank{grid-template-columns:repeat(2,minmax(0,1fr))}.card{font-size:13px}.art{display:none}}
+.trainer-home{display:inline-block;margin:0 0 12px;padding:4px 0;color:#354e64;font-weight:600;text-decoration:underline;text-underline-offset:3px}.trainer-home:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style></head><body><main><a class="trainer-home" href="../">← Все тренажёры</a><header><div><small>Python · Циклы</small><h1>Дополнительные задания</h1><div>Соберите программу из строк и проверьте её на нескольких наборах данных.</div></div><span class="art" aria-hidden="true">↻</span></header>
+<details><summary>Памятка по циклам</summary><p><code>for i in range(n):</code> перебирает индексы от 0 до n − 1. При n = 0 тело цикла пропускается.</p><p><code>while условие:</code> повторяет команды, пока условие истинно. Продумайте, что меняется после каждого шага и когда пора остановиться.</p></details>
+<nav><div class="top"><b>Выбор задачи</b><span id="progress"></span></div><div class="numbers" id="numbers"></div></nav>
+<article><div class="tasktop"><span id="number" class="muted"></span></div><h2 id="title"></h2><p id="desc" class="intro"></p><p id="input" class="muted"></p>
+<div class="io"><div><b>Пример ввода</b><code id="example"></code></div><div><b>Вывод</b><code id="output"></code></div></div>
+<div class="work"><section><h3>Ваша программа</h3><p class="muted">Выберите цикл по условию задачи. Отступы уже расставлены. Нажмите ×, чтобы заменить строку.</p><div class="editor" id="editor"></div></section><section><h3>Банк строк</h3><p class="muted">Нажатие заполняет первое свободное место. Есть лишние строки.</p><div class="bank" id="bank"></div></section></div>
+<div class="controls"><button id="check" class="primary">Проверить программу</button><button id="hint">Подсказка</button><button id="clear">Очистить задачу</button><button id="next" hidden>К следующей нерешённой →</button></div><div id="msg" class="msg" role="status" hidden></div></article><footer>Черновики и решённые задачи сохраняются в этом браузере. <button id="restart" class="reset">Начать весь тренажёр заново</button></footer></main>
+<script>
+'use strict';
+const tasks=[{"title":"Подъёмы на маршруте","desc":"Туристы записали высоту в каждой точке маршрута. Сколько раз следующая точка оказалась выше предыдущей? Переход между точками одинаковой высоты подъёмом не считается.","inputHint":"Сначала дано количество точек n (от 1 до 100), затем n целых высот, каждая с новой строки.","hint":"С первой высоты ещё не было перехода. После каждого сравнения запомните текущую высоту.","lines":["n = int(input())","prev = int(input())","k = 0","for i in range(n - 1):","a = int(input())","if a > prev:","k = k + 1","prev = a","print(k)"],"depth":[0,0,0,0,1,1,2,1,0],"extra":["for i in range(n):","while prev > 0:","if a >= prev:","k = 1","prev = prev + 1"],"tests":[{"input":[5,10,14,14,8,12],"out":[2]},{"input":[1,-3],"out":[0]},{"input":[3,-5,-4,-3],"out":[2]},{"input":[4,8,7,6,5],"out":[0]},{"input":[4,0,1,0,1],"out":[2]},{"input":[3,8,8,8],"out":[0]}]},{"title":"Билет в планетарий","desc":"Маша копит на билет с нуля. Каждый день она кладёт в копилку очередной взнос. Выведите, за сколько дней впервые накопится достаточно денег на билет.","inputHint":"В первой строке дана цена билета (от 1 до 100 рублей), затем по одному положительному целому взносу на строку. Последний взнос доводит накопления до цены билета или выше.","hint":"Сравнивайте с ценой общую сумму. День, в который денег стало достаточно, тоже входит в ответ.","lines":["target = int(input())","total = 0","days = 0","while total < target:","a = int(input())","total = total + a","days = days + 1","print(days)"],"depth":[0,0,0,0,1,1,1,0],"extra":["for i in range(target):","while total <= target:","days = 1","total = total + 1","print(total)"],"tests":[{"input":[12,4,3,6],"out":[3]},{"input":[10,10],"out":[1]},{"input":[1,7],"out":[1]},{"input":[8,3,5],"out":[2]},{"input":[5,1,1,1,1,1],"out":[5]},{"input":[16,3,3,3,3,4],"out":[5]}]},{"title":"Два отсека","desc":"Грузы по очереди кладут в два отсека. Первый груз идёт в левый отсек, второй в правый, третий снова в левый. Выведите массу левого отсека минус массу правого. Ответ может быть отрицательным.","inputHint":"Сначала дано количество грузов n (от 1 до 100), затем масса каждого груза в килограммах. Каждая масса — положительное целое число на отдельной строке.","hint":"У первого груза индекс 0. Удобно вести одну разность и для каждого груза выбирать знак.","lines":["n = int(input())","balance = 0","for i in range(n):","a = int(input())","if i % 2 == 0:","balance = balance + a","else:","balance = balance - a","print(balance)"],"depth":[0,0,0,1,1,2,1,2,0],"extra":["while n > 0:","for i in range(n - 1):","if a % 2 == 0:","if i % 2 == 1:","balance = 1","balance = balance + 1"],"tests":[{"input":[4,7,2,4,8],"out":[1]},{"input":[1,6],"out":[6]},{"input":[2,3,9],"out":[-6]},{"input":[3,4,9,5],"out":[0]},{"input":[5,2,3,4,5,6],"out":[4]}]},{"title":"Зеркальный номер","desc":"Табло показывает целое число. Разверните порядок его десятичных цифр и выведите получившееся число. Например, для 120 получится 21, а для 0 получится 0.","inputHint":"На вход подаётся одно целое число от 0 до 999999.","hint":"Остаток от деления на 10 даёт последнюю цифру. Чтобы дописать её справа к результату, освободите для неё разряд.","lines":["n = int(input())","result = 0","while n > 0:","digit = n % 10","result = result * 10 + digit","n = n // 10","print(result)"],"depth":[0,0,0,1,1,1,0],"extra":["for i in range(n):","while n > 9:","result = 1","digit = n // 10","result = result + digit","n = n % 10"],"tests":[{"input":[4302],"out":[2034]},{"input":[0],"out":[0]},{"input":[7],"out":[7]},{"input":[10000],"out":[1]},{"input":[91119],"out":[91119]},{"input":[120034],"out":[430021]},{"input":[999999],"out":[999999]}]},{"title":"Серия попаданий","desc":"В протоколе тира единица означает попадание, ноль — промах. Найдите самую длинную серию попаданий подряд. Если попаданий не было, выведите 0.","inputHint":"Результаты выстрелов идут по одному на строке. В конце стоит −1. В протоколе может быть от 0 до 100 выстрелов.","hint":"После промаха длина текущей серии снова равна нулю. Рекорд сохраняется, даже если серия уже закончилась.","lines":["best = 0","streak = 0","a = int(input())","while a != -1:","if a == 1:","streak = streak + 1","else:","streak = 0","if streak > best:","best = streak","a = int(input())","print(best)"],"depth":[0,0,0,0,1,2,1,2,1,2,1,0],"extra":["for i in range(a):","while a != 0:","best = 1","streak = streak + a","best = best + streak","print(streak)"],"tests":[{"input":[1,1,0,1,1,1,0,-1],"out":[3]},{"input":[-1],"out":[0]},{"input":[0,0,-1],"out":[0]},{"input":[1,-1],"out":[1]},{"input":[1,0,1,1,-1],"out":[2]},{"input":[1,1,1,0,1,-1],"out":[3]}]},{"title":"Пропавший жетон","desc":"В наборе были жетоны с номерами от 1 до n. Один жетон потерялся. По номерам оставшихся жетонов найдите номер пропавшего. Жетоны перечислены в произвольном порядке.","inputHint":"Сначала дано число n (от 2 до 100), затем n − 1 различных номеров от 1 до n, по одному на строке.","hint":"Сумма всех номеров от 1 до n равна n · (n + 1) / 2. Что останется, если вычесть из неё номера найденных жетонов?","lines":["n = int(input())","missing = n * (n + 1) // 2","for i in range(n - 1):","a = int(input())","missing = missing - a","print(missing)"],"depth":[0,0,0,1,1,0],"extra":["while missing > 0:","for i in range(n):","missing = 0","missing = n * (n - 1) // 2","missing = missing + a","missing = missing - 1"],"tests":[{"input":[5,4,1,5,2],"out":[3]},{"input":[2,2],"out":[1]},{"input":[2,1],"out":[2]},{"input":[4,2,3,1],"out":[4]},{"input":[6,4,2,6,5,3],"out":[1]}]}];
+const commands={"n = int(input())":["set","n",["read"]],"prev = int(input())":["set","prev",["read"]],"k = 0":["set","k",["literal",0]],"for i in range(n - 1):":["for",["Sub",["name","n"],["literal",1]]],"a = int(input())":["set","a",["read"]],"if a > prev:":["if",["cmp",["Gt"],[["name","a"],["name","prev"]]]],"k = k + 1":["set","k",["Add",["name","k"],["literal",1]]],"prev = a":["set","prev",["name","a"]],"print(k)":["print",["name","k"]],"for i in range(n):":["for",["name","n"]],"while prev > 0:":["while",["cmp",["Gt"],[["name","prev"],["literal",0]]]],"if a >= prev:":["if",["cmp",["GtE"],[["name","a"],["name","prev"]]]],"k = 1":["set","k",["literal",1]],"prev = prev + 1":["set","prev",["Add",["name","prev"],["literal",1]]],"target = int(input())":["set","target",["read"]],"total = 0":["set","total",["literal",0]],"days = 0":["set","days",["literal",0]],"while total < target:":["while",["cmp",["Lt"],[["name","total"],["name","target"]]]],"total = total + a":["set","total",["Add",["name","total"],["name","a"]]],"days = days + 1":["set","days",["Add",["name","days"],["literal",1]]],"print(days)":["print",["name","days"]],"for i in range(target):":["for",["name","target"]],"while total <= target:":["while",["cmp",["LtE"],[["name","total"],["name","target"]]]],"days = 1":["set","days",["literal",1]],"total = total + 1":["set","total",["Add",["name","total"],["literal",1]]],"print(total)":["print",["name","total"]],"balance = 0":["set","balance",["literal",0]],"if i % 2 == 0:":["if",["cmp",["Eq"],[["Mod",["name","i"],["literal",2]],["literal",0]]]],"balance = balance + a":["set","balance",["Add",["name","balance"],["name","a"]]],"else:":["else"],"balance = balance - a":["set","balance",["Sub",["name","balance"],["name","a"]]],"print(balance)":["print",["name","balance"]],"while n > 0:":["while",["cmp",["Gt"],[["name","n"],["literal",0]]]],"if a % 2 == 0:":["if",["cmp",["Eq"],[["Mod",["name","a"],["literal",2]],["literal",0]]]],"if i % 2 == 1:":["if",["cmp",["Eq"],[["Mod",["name","i"],["literal",2]],["literal",1]]]],"balance = 1":["set","balance",["literal",1]],"balance = balance + 1":["set","balance",["Add",["name","balance"],["literal",1]]],"result = 0":["set","result",["literal",0]],"digit = n % 10":["set","digit",["Mod",["name","n"],["literal",10]]],"result = result * 10 + digit":["set","result",["Add",["Mult",["name","result"],["literal",10]],["name","digit"]]],"n = n // 10":["set","n",["FloorDiv",["name","n"],["literal",10]]],"print(result)":["print",["name","result"]],"while n > 9:":["while",["cmp",["Gt"],[["name","n"],["literal",9]]]],"result = 1":["set","result",["literal",1]],"digit = n // 10":["set","digit",["FloorDiv",["name","n"],["literal",10]]],"result = result + digit":["set","result",["Add",["name","result"],["name","digit"]]],"n = n % 10":["set","n",["Mod",["name","n"],["literal",10]]],"best = 0":["set","best",["literal",0]],"streak = 0":["set","streak",["literal",0]],"while a != -1:":["while",["cmp",["NotEq"],[["name","a"],["literal",-1]]]],"if a == 1:":["if",["cmp",["Eq"],[["name","a"],["literal",1]]]],"streak = streak + 1":["set","streak",["Add",["name","streak"],["literal",1]]],"if streak > best:":["if",["cmp",["Gt"],[["name","streak"],["name","best"]]]],"best = streak":["set","best",["name","streak"]],"print(best)":["print",["name","best"]],"for i in range(a):":["for",["name","a"]],"while a != 0:":["while",["cmp",["NotEq"],[["name","a"],["literal",0]]]],"best = 1":["set","best",["literal",1]],"streak = streak + a":["set","streak",["Add",["name","streak"],["name","a"]]],"best = best + streak":["set","best",["Add",["name","best"],["name","streak"]]],"print(streak)":["print",["name","streak"]],"missing = n * (n + 1) // 2":["set","missing",["FloorDiv",["Mult",["name","n"],["Add",["name","n"],["literal",1]]],["literal",2]]],"missing = missing - a":["set","missing",["Sub",["name","missing"],["name","a"]]],"print(missing)":["print",["name","missing"]],"while missing > 0:":["while",["cmp",["Gt"],[["name","missing"],["literal",0]]]],"missing = 0":["set","missing",["literal",0]],"missing = n * (n - 1) // 2":["set","missing",["FloorDiv",["Mult",["name","n"],["Sub",["name","n"],["literal",1]]],["literal",2]]],"missing = missing + a":["set","missing",["Add",["name","missing"],["name","a"]]],"missing = missing - 1":["set","missing",["Sub",["name","missing"],["literal",1]]]};
+const $=id=>document.getElementById(id);
+const key='extra-loop-tasks-v1';
+const fresh=()=>({current:0,answers:{},solved:{},order:[]});
+let state=fresh();
+try {
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved && tasks[saved.current] && saved.answers && saved.solved && Array.isArray(saved.order) &&
+    saved.order.length===tasks.length && new Set(saved.order).size===tasks.length &&
+    saved.order.every(i=>Number.isInteger(i)&&tasks[i])) state=saved;
+} catch {}
+function shuffledOrder(){
+ const pool=tasks.map((_,i)=>i);
+ // Pick a mixed pattern with a neighbouring pair and at most two like loops in a row.
+ const patterns=['fwffww','fwwffw','wffwwf','wfwwff','ffwwfw','wwffwf'];
+ const pattern=patterns[Math.floor(Math.random()*patterns.length)];
+ return Array.from(pattern,mode=>{
+   const options=pool.filter(i=>tasks[i].lines.some(line=>line.startsWith(mode==='f'?'for ':'while ')));
+   const chosen=options[Math.floor(Math.random()*options.length)];
+   pool.splice(pool.indexOf(chosen),1);
+   return chosen;
+ });
+}
+if(!state.order.length)state.order=shuffledOrder();
+const ordered=state.order.map(i=>tasks[i]);
+tasks.splice(0,tasks.length,...ordered);
+save();
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+function button(label,action,cls=''){const node=document.createElement('button');node.type='button';node.textContent=label;node.className=cls;node.onclick=action;return node}
+function message(text,success=false){$('msg').textContent=text;$('msg').className='msg'+(success?' ok':'');$('msg').hidden=!text}
+function refreshNav(){
+ const count=tasks.filter((_,i)=>state.solved[i]).length;
+ $('progress').textContent='Решено '+count+' из '+tasks.length;
+ $('numbers').replaceChildren(...tasks.map((t,i)=>{const b=button(String(i+1)+(state.solved[i]?' ✓':''),()=>{state.current=i;save();render()},state.solved[i]?'done':'');b.title=t.title;b.setAttribute('aria-label','Задача '+(i+1)+'. '+t.title);if(i===state.current)b.setAttribute('aria-current','step');return b}));
+ $('next').hidden=!state.solved[state.current]||count===tasks.length;
+}
+function draw(){
+ const idx=state.current,t=tasks[idx],draft=state.answers[idx],first=draft.indexOf(null),used=draft.filter(x=>x!==null);
+ $('editor').replaceChildren(...draft.map((line,i)=>{const row=document.createElement('div');row.className='row';const num=document.createElement('small');num.textContent=i+1;const slot=document.createElement('span');slot.style.marginLeft=(t.depth[i]*1.4)+'em';slot.className='slot'+(i===first?' nextslot':'');slot.textContent=t.cards[line]??(i===first?'Следующая строка':'···');row.append(num,slot);if(line!==null){const remove=button('×',()=>edit(i,null),'del');remove.setAttribute('aria-label','Убрать строку '+(i+1));row.append(remove)}return row}));
+ $('bank').replaceChildren(...t.order.map(id=>{
+   const card=button(t.cards[id],()=>edit(first,id),'card');
+   card.disabled=used.includes(id)||first<0;
+   return card;
+ }));
+ refreshNav();
+}
+function edit(i,value){if(i<0)return;state.answers[state.current][i]=value;delete state.solved[state.current];save();message('');draw()}
+for(const t of tasks){
+ t.cards=[...t.lines,...t.extra];
+ t.order=t.cards.map((_,id)=>id);
+ for(let i=t.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[t.order[i],t.order[j]]=[t.order[j],t.order[i]]}}
+function render(){
+ const i=state.current,t=tasks[i];if(!Array.isArray(state.answers[i])||state.answers[i].length!==t.lines.length)state.answers[i]=Array(t.lines.length).fill(null);
+ $('number').textContent='Задача '+(i+1)+' из '+tasks.length;$('title').textContent=t.title;$('desc').textContent=t.desc;
+ $('input').textContent=t.inputHint;
+ $('example').textContent=t.tests[0].input.join('\n');$('output').textContent=t.tests[0].out.join('\n');message(state.solved[i]?'Задача решена.':'',true);draw();
+}
+// Only the fixed Python statements printed on the cards are interpreted.
+function run(lines,depth,input){
+ let pos=0,steps=0,pc=0;const vars=new Map(),out=[],ends=[];
+ for(let i=0;i<lines.length;i++){let end=i+1;while(end<lines.length&&depth[end]>depth[i])end++;ends[i]=end}
+ const fail=m=>{throw Error('Строка '+(pc+1)+': '+m)};
+ const comparison={Eq:(a,b)=>a===b,NotEq:(a,b)=>a!==b,Lt:(a,b)=>a<b,LtE:(a,b)=>a<=b,Gt:(a,b)=>a>b,GtE:(a,b)=>a>=b};
+ function val([op,...args]){
+  const [a,b]=args;
+  switch(op){
+   case 'literal':return a;
+   case 'name':if(!vars.has(a))fail('переменной '+a+' ещё не присвоено значение.');return vars.get(a);
+   case 'read':if(pos>=input.length)fail('программа просит ещё число, но ввод закончился.');return input[pos++];
+   case 'Add':return val(a)+val(b);case 'Mult':return val(a)*val(b);case 'Sub':return val(a)-val(b);
+   case 'Mod':{const x=val(a),y=val(b);return ((x%y)+y)%y}
+   case 'FloorDiv':{const x=val(a),y=val(b);if(y===0)fail('деление на ноль.');return Math.floor(x/y)}
+   case 'Div':{const x=val(a),y=val(b);if(y===0)fail('деление на ноль.');return x/y}
+   case 'cmp':{const nums=b.map(val);return a.every((c,i)=>comparison[c](nums[i],nums[i+1]))}
+   case 'And':return args.every(val);case 'Or':return args.some(val);
+   case 'choose':return val(a)?val(b):val(args[2]);
+   case 'round':{const x=val(a),scale=10**val(b),n=x*scale;return (n%1===.5&&Math.floor(n)%2===0?Math.floor(n):Math.round(n))/scale}
+   default:fail('неизвестная операция.')
+  }
+ }
+ const ops=lines.map(x=>commands[x]);if(ops.filter(x=>['for','while'].includes(x[0])).length!==1)throw Error('В программе должен быть один цикл. Сверьтесь с форматом ввода.');
+ const alternatives=new Set();
+ for(let i=0;i<ops.length;i++){
+  pc=i;
+  if((ends[i]>i+1)!==['if','else','while','for'].includes(ops[i][0]))fail('проверьте команду и отступ следующей строки.');
+  if(ops[i][0]==='if'&&ops[ends[i]]?.[0]==='else'&&depth[ends[i]]===depth[i])alternatives.add(ends[i]);
+  if(ops[i][0]==='else'&&!alternatives.has(i))fail('перед else нужен блок if на том же уровне.');
+ }
+ function tick(){if(++steps>1200)fail('цикл не завершается. Проверьте условие и чтение следующего числа.')}
+ function block(start,stop){for(let i=start;i<stop;i=ends[i]){pc=i;tick();const [op,a,b]=ops[i];
+  if(op==='set')vars.set(a,val(b));else if(op==='print')out.push(val(a));else if(op==='if'){
+   const alt=ends[i],paired=alternatives.has(alt)&&depth[i]===depth[alt];
+   if(val(a))block(i+1,alt);
+   else if(paired)block(alt+1,ends[alt]);
+   if(paired)i=alt;
+  }
+  else if(op==='while'){while(val(a)){tick();block(i+1,ends[i]);pc=i}}else if(op==='for'){const n=val(a);for(let j=0;j<n;j++){vars.set('i',j);tick();block(i+1,ends[i]);pc=i}}
+ }}
+ block(0,lines.length);if(pos!==input.length)throw Error('Прочитаны не все входные числа.');return out
+}
+$('check').onclick=()=>{const i=state.current,t=tasks[i],lines=state.answers[i].map(id=>t.cards[id]??null);if(lines.includes(null))return message('Осталось заполнить строк: '+lines.filter(x=>x===null).length+'.');
+ for(const test of t.tests){let out;try{out=run(lines,t.depth,test.input)}catch(e){return message(e.message+'\nВвод: '+test.input.join(' → '))}
+ if(out.length!==test.out.length||!out.every((v,i)=>typeof v===typeof test.out[i]&&(typeof v==='number'?Math.abs(v-test.out[i])<1e-8:v===test.out[i])))return message('Ввод: '+test.input.join(' → ')+'\nОжидалось: '+test.out.join(' · ')+'\nПолучилось: '+(out.join(' · ')||'нет вывода'))}
+ state.solved[i]=true;save();refreshNav();message(Object.keys(state.solved).length===tasks.length?'Все шесть задач решены!':'Верно! Программа прошла все проверочные наборы.',true)};
+$('hint').onclick=()=>message(tasks[state.current].hint);
+$('clear').onclick=()=>{delete state.answers[state.current];delete state.solved[state.current];save();render()};
+$('next').onclick=()=>{for(let d=1;d<=tasks.length;d++){const next=(state.current+d)%tasks.length;if(!state.solved[next]){state.current=next;save();render();$('title').scrollIntoView();break}}};
+$('restart').onclick=()=>{if(confirm('Очистить решения и черновики всех шести задач?')){state={...fresh(),order:state.order};save();render()}};render();
+</script></body></html>
