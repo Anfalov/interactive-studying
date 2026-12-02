@@ -204,6 +204,36 @@ function canonicalCondition(tokens){
   }
   let tree=parseOr();if(p!==tokens.length)throw Error('лишние токены');return JSON.stringify(tree);
 }
+// Compare numeric expressions with Python precedence. Only + and * may swap operands.
+function arithmeticKey(tokens){
+  let pos=0;
+  function atom(){
+    const token=tokens[pos++];
+    if(token==='('){
+      const child=sum();
+      if(tokens[pos++]!==')')throw Error('скобка');
+      return child;
+    }
+    if(typeof token!=='string'||!/^(?:[a-zA-Z_]\w*|\d+(?:\.\d+)?)$/.test(token))throw Error('операнд');
+    return token;
+  }
+  function chain(read,operators){
+    let left=read();
+    while(operators.includes(tokens[pos])){
+      const operator=tokens[pos++];
+      const right=read();
+      const operands=[left,right];
+      if(operator==='+'||operator==='*')operands.sort();
+      left='('+operands[0]+operator+operands[1]+')';
+    }
+    return left;
+  }
+  function product(){return chain(atom,['*','/','%'])}
+  function sum(){return chain(product,['+','-'])}
+  const result=sum();
+  if(pos!==tokens.length)throw Error('лишний фрагмент');
+  return result;
+}
 function programMatches(t,actual){
   let cursor=0;
   for(const row of t.rows){
@@ -213,7 +243,13 @@ function programMatches(t,actual){
     if(conditional){
       if(got[0]!==expected[0]||got[got.length-1]!==':')return false;
       try{if(canonicalCondition(got.slice(1,-1))!==canonicalCondition(expected.slice(1,-1)))return false}catch{return false}
-    }else if(got.some((token,index)=>token!==expected[index]))return false;
+    }else if(got.some((token,index)=>token!==expected[index])){
+      if(got[0]!==expected[0])return false;
+      const print=expected[0]==='print(';
+      if(print ? got.at(-1)!==')' : !expected[0].endsWith(' ='))return false;
+      const end=print?-1:expected.length;
+      try{if(arithmeticKey(got.slice(1,end))!==arithmeticKey(expected.slice(1,end)))return false}catch{return false}
+    }
   }
   return cursor===actual.length;
 }
